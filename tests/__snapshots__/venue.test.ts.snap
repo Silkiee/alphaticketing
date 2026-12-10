@@ -1,0 +1,351 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`seat metrics > keeps distances, heights and tags identical 1`] = `
+[
+  {
+    "angle": 31,
+    "height": 0,
+    "id": "PA3",
+    "performerMm": 68.4,
+    "tags": [
+      "Floor level",
+      "Angled view of the stage",
+    ],
+    "toRunway": 30,
+    "toStage": 15,
+  },
+  {
+    "angle": 3,
+    "height": 8,
+    "id": "113",
+    "performerMm": 7.6,
+    "tags": [
+      "Low, close to the field",
+      "Straight-on view of the stage",
+      "Far – you will rely on the screens",
+      "Sheltered under the roof",
+    ],
+    "toRunway": 92,
+    "toStage": 134,
+  },
+  {
+    "angle": 3,
+    "height": 42,
+    "id": "616",
+    "performerMm": 5.4,
+    "tags": [
+      "High elevated view",
+      "Straight-on view of the stage",
+      "Far – you will rely on the screens",
+      "Steep rake",
+      "Sheltered under the roof",
+    ],
+    "toRunway": 149,
+    "toStage": 189,
+  },
+  {
+    "angle": 108,
+    "height": 8,
+    "id": "101",
+    "performerMm": 23.7,
+    "tags": [
+      "Low, close to the field",
+      "Extreme side angle – screens partly hidden",
+      "West zone – exposed to weather",
+    ],
+    "toRunway": 68,
+    "toStage": 43,
+  },
+  {
+    "angle": 126,
+    "height": 42,
+    "id": "632",
+    "performerMm": 10.5,
+    "tags": [
+      "High elevated view",
+      "Extreme side angle – screens partly hidden",
+      "Steep rake",
+      "Sheltered under the roof",
+    ],
+    "toRunway": 125,
+    "toStage": 97,
+  },
+]
+`;
+
+exports[`venue model > keeps category assignment per section 1`] = `
+{
+  "101": "CAT3",
+  "102": "CAT3",
+  "103": "CAT3",
+  "104": "CAT2",
+  "105": "CAT2",
+  "106": "CAT2",
+  "107": "CAT1",
+  "108": "CAT1",
+  "109": "CAT1",
+  "110": "CAT1",
+  "111": "CAT1",
+  "112": "CAT1",
+  "113": "CAT1",
+  "114": "CAT1",
+  "115": "CAT1",
+  "116": "CAT1",
+  "117": "CAT1",
+  "118": "CAT1",
+  "119": "CAT1",
+  "120": "CAT1",
+  "121": "CAT2",
+  "122": "CAT2",
+  "123": "CAT2",
+  "124": "CAT3",
+  "125": "CAT3",
+  "126": "CAT3",
+  "401": "CAT4",
+  "402": "CAT4",
+  "403": "CAT3",
+  "404": "CAT3",
+  "405": "CAT3",
+  "406": "CAT3",
+  "407": "CAT2",
+  "408": "CAT2",
+  "409": "CAT2",
+  "410": "CAT2",
+  "411": "CAT2",
+  "412": "CAT2",
+  "413": "CAT2",
+  "414": "CAT2",
+  "415": "CAT2",
+  "416": "CAT2",
+  "417": "CAT2",
+  "418": "CAT2",
+  "419": "CAT2",
+  "420": "CAT2",
+  "421": "CAT2",
+  "422": "CAT2",
+  "423": "CAT3",
+  "424": "CAT3",
+  "425": "CAT3",
+  "426": "CAT3",
+  "427": "CAT4",
+  "428": "CAT4",
+  "601": "CAT6",
+  "602": "CAT6",
+  "603": "CAT6",
+  "604": "CAT6",
+  "605": "CAT5",
+  "606": "CAT5",
+  "607": "CAT5",
+  "608": "CAT5",
+  "609": "CAT4",
+  "610": "CAT4",
+  "611": "CAT4",
+  "612": "CAT4",
+  "613": "CAT4",
+  "614": "CAT4",
+  "615": "CAT4",
+  "616": "CAT4",
+  "617": "CAT4",
+  "618": "CAT4",
+  "619": "CAT4",
+  "620": "CAT4",
+  "621": "CAT4",
+  "622": "CAT4",
+  "623": "CAT4",
+  "624": "CAT4",
+  "625": "CAT5",
+  "626": "CAT5",
+  "627": "CAT5",
+  "628": "CAT5",
+  "629": "CAT6",
+  "630": "CAT6",
+  "631": "CAT6",
+  "632": "CAT6",
+  "PA1": "CAT1",
+  "PA10": "VIP",
+  "PA11": "VIP",
+  "PA12": "CAT2",
+  "PA2": "VIP",
+  "PA3": "VIP",
+  "PA4": "VIP",
+  "PA5": "VIP",
+  "PA6": "CAT1",
+  "PA7": "CAT2",
+  "PA8": "VIP",
+  "PA9": "VIP",
+  "PB1": "CAT2",
+  "PB10": "CAT1",
+  "PB11": "CAT1",
+  "PB12": "CAT3",
+  "PB2": "CAT1",
+  "PB3": "VIP",
+  "PB4": "VIP",
+  "PB5": "CAT1",
+  "PB6": "CAT2",
+  "PB7": "CAT3",
+  "PB8": "CAT1",
+  "PB9": "CAT1",
+}
+`;
+
+exports[`venue model > keeps sample seat positions identical 1`] = `
+[
+  {
+    "eye": [
+      -38.87,
+      1.4,
+      -6.79,
+    ],
+    "id": "PA3",
+    "pos": [
+      -38.87,
+      0.2,
+      -6.79,
+    ],
+    "seat": {
+      "num": 6,
+      "row": 8,
+    },
+  },
+  {
+    "eye": [
+      14.23,
+      1.4,
+      -24.71,
+    ],
+    "id": "PB7",
+    "pos": [
+      14.23,
+      0.2,
+      -24.71,
+    ],
+    "seat": {
+      "num": 8,
+      "row": 6,
+    },
+  },
+  {
+    "eye": [
+      -63.29,
+      8.79,
+      41.14,
+    ],
+    "id": "101",
+    "pos": [
+      -63.29,
+      7.59,
+      41.14,
+    ],
+    "seat": {
+      "num": 12,
+      "row": 15,
+    },
+  },
+  {
+    "eye": [
+      81.93,
+      8.79,
+      6.28,
+    ],
+    "id": "113",
+    "pos": [
+      81.93,
+      7.59,
+      6.28,
+    ],
+    "seat": {
+      "num": 11,
+      "row": 15,
+    },
+  },
+  {
+    "eye": [
+      -63.29,
+      8.79,
+      -41.14,
+    ],
+    "id": "126",
+    "pos": [
+      -63.29,
+      7.59,
+      -41.14,
+    ],
+    "seat": {
+      "num": 13,
+      "row": 15,
+    },
+  },
+  {
+    "eye": [
+      74.3,
+      24.43,
+      66.02,
+    ],
+    "id": "410",
+    "pos": [
+      74.3,
+      23.23,
+      66.02,
+    ],
+    "seat": {
+      "num": 16,
+      "row": 10,
+    },
+  },
+  {
+    "eye": [
+      132.88,
+      42.7,
+      8.58,
+    ],
+    "id": "616",
+    "pos": [
+      132.88,
+      41.5,
+      8.58,
+    ],
+    "seat": {
+      "num": 17,
+      "row": 13,
+    },
+  },
+  {
+    "eye": [
+      -103.28,
+      42.7,
+      -72.83,
+    ],
+    "id": "632",
+    "pos": [
+      -103.28,
+      41.5,
+      -72.83,
+    ],
+    "seat": {
+      "num": 16,
+      "row": 13,
+    },
+  },
+]
+`;
+
+exports[`venue model > keeps simulated availability stable 1`] = `
+{
+  "taken": 19566,
+  "total": 69592,
+}
+`;
+
+exports[`venue model > keeps the same prices 1`] = `
+{
+  "CAT1": 328,
+  "CAT2": 298,
+  "CAT3": 258,
+  "CAT4": 228,
+  "CAT5": 198,
+  "CAT6": 168,
+  "VIP": 388,
+}
+`;
+
+exports[`venue model > keeps the same total capacity 1`] = `69592`;
