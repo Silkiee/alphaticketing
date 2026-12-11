@@ -3,7 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import { Text } from '@react-three/drei'
 import * as THREE from 'three'
 import { RUNWAY, STAGE, TBAR } from '../data/venue'
-import { anim } from './shared'
+import { LABEL_FONT, anim } from './shared'
 
 const DAY_DECK = new THREE.Color('#2b2533')
 const NIGHT_DECK = new THREE.Color('#141019')
@@ -315,6 +315,7 @@ function ScreenTitle() {
   })
   return (
     <Text
+              font={LABEL_FONT}
       ref={ref}
       position={[-63.2, 13, 0]}
       rotation={[0, Math.PI / 2, 0]}

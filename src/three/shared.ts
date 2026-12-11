@@ -5,8 +5,10 @@ import { Color } from 'three'
  * Kept outside React so animation never triggers re-renders.
  */
 export const anim = {
-  /** 0 = flat daytime map look, 1 = full concert night */
-  night: 0,
+  /** 0 = daylight, 1 = concert night (the whole app now runs at night) */
+  night: 1,
+  /** 1 = bird's-eye map view, 0 = zoomed into a section/seat. Eased, never jumps. */
+  map: 1,
   time: 0,
   /** current show colour, cycles through the palette */
   color: new Color('#a64dff'),
@@ -26,5 +28,8 @@ export const controls = {
 
 export const SHOW_PALETTE = ['#a64dff', '#ff3ea5', '#ffb347', '#3d7bff', '#c64dff', '#ff5a7a'].map((c) => new Color(c))
 
-export const MAP_BG = new Color('#eef0f4')
+export const MAP_BG = new Color('#0a0b14')
 export const NIGHT_BG = new Color('#07050c')
+
+/** Font for 3D labels, bundled with the app so labels never depend on a font CDN. */
+export { default as LABEL_FONT } from '../assets/inter-latin-600-normal.woff?url'

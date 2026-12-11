@@ -8,14 +8,26 @@ import { CameraRig } from './CameraRig'
 import { Crowd } from './Crowd'
 import { Roof } from './Roof'
 import { Stadium } from './Stadium'
+import { Seats3D } from './Seats3D'
 import { Stage } from './Stage'
+import { Surroundings } from './Surroundings'
 import { MAP_BG, NIGHT_BG, SHOW_PALETTE, anim } from './shared'
+import { setMaxAnisotropy } from './textures'
 
 const PERIOD = 9
+const SKY = new THREE.Color('#e6eefb')
+const SUN = new THREE.Color('#fff2df')
+const FLOOD = new THREE.Color('#eef4ff')
+/** cool floodlit sky fill for the bird's-eye view */
+const MAP_SKY = new THREE.Color('#d6e6ff')
+const SMALL_SCREEN = typeof window !== 'undefined' && Math.min(window.innerWidth, window.innerHeight) < 768
+/** Shadow resolution: sharper on desktop, lighter on phones. */
+const SHADOW_MAP = SMALL_SCREEN ? 2048 : 4096
 
 /** Clock, colour cycle, background, fog and ambient light — driven by anim.night */
 function Atmosphere() {
-  const { scene } = useThree()
+  const { scene, gl } = useThree()
+  gl.shadowMap.autoUpdate = false
   const hemi = useRef<THREE.HemisphereLight>(null)
   const sun = useRef<THREE.DirectionalLight>(null)
   if (!scene.fog) scene.fog = new THREE.FogExp2(NIGHT_BG.getHex(), 0)
@@ -31,20 +43,43 @@ function Atmosphere() {
     anim.color2.copy(SHOW_PALETTE[(i + 1) % n]).lerp(SHOW_PALETTE[(i + 2) % n], f)
 
     const night = anim.night
+    const map = anim.map
     ;(scene.background as THREE.Color).copy(MAP_BG).lerp(NIGHT_BG, night)
     const fog = scene.fog as THREE.FogExp2
-    fog.color.copy(NIGHT_BG).lerp(anim.color, 0.08)
-    fog.density = night * 0.0032
+    fog.color.copy(NIGHT_BG).lerp(anim.color, 0.08 * (1 - map))
+    // thin haze from the bird's-eye view, thicker show haze inside the bowl
+    fog.density = night * THREE.MathUtils.lerp(0.0032, 0.0005, map)
     if (hemi.current) {
-      hemi.current.intensity = THREE.MathUtils.lerp(2.4, 0.55, night)
-      hemi.current.color.setRGB(1, 1, 1).lerp(anim.color, night * 0.6)
+      hemi.current.intensity = THREE.MathUtils.lerp(1.35, THREE.MathUtils.lerp(0.55, 1.35, map), night)
+      hemi.current.color.copy(SKY).lerp(anim.color, night * 0.6 * (1 - map)).lerp(MAP_SKY, night * map)
     }
-    if (sun.current) sun.current.intensity = THREE.MathUtils.lerp(1.4, 0, night)
+    // daylight sun by day; at night the same light acts as the stadium floodlights
+    if (sun.current) {
+      sun.current.intensity = THREE.MathUtils.lerp(2.7, 0.35 + 2.7 * map, night)
+      sun.current.color.copy(SUN).lerp(FLOOD, night)
+    }
+    // Nothing that casts a shadow ever moves, so the shadow map is only redrawn
+    // while the scene is still loading in — saves a full extra render pass on phones.
+    if (anim.time < 6) gl.shadowMap.needsUpdate = true
   })
   return (
     <>
-      <hemisphereLight ref={hemi} groundColor="#6b6475" />
-      <directionalLight ref={sun} position={[60, 200, 120]} />
+      <hemisphereLight ref={hemi} groundColor="#7a7064" />
+      {/* key light from high over the far (north) roof: soft roof shadows on the far stands, like an aerial photo */}
+      <directionalLight
+        ref={sun}
+        position={[40, 220, -110]}
+        castShadow
+        shadow-mapSize={[SHADOW_MAP, SHADOW_MAP]}
+        shadow-bias={-0.0004}
+        shadow-normalBias={0.06}
+        shadow-camera-left={-175}
+        shadow-camera-right={175}
+        shadow-camera-top={175}
+        shadow-camera-bottom={-175}
+        shadow-camera-near={50}
+        shadow-camera-far={600}
+      />
     </>
   )
 }
@@ -94,9 +129,13 @@ export function Scene() {
     <Canvas
       className="scene-canvas"
       dpr={dpr}
+      shadows="percentage"
       gl={{ antialias: true, powerPreference: 'high-performance' }}
       camera={{ position: [0, 400, 200], fov: 32, near: 1, far: 2000 }}
-      onCreated={(s) => { if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__r3f = s }}
+      onCreated={(s) => {
+        setMaxAnisotropy(s.gl.capabilities.getMaxAnisotropy())
+        if (import.meta.env.DEV) (window as unknown as Record<string, unknown>).__r3f = s
+      }}
       onPointerMissed={() => useStore.getState().setHovered(null)}
     >
       {/* steps resolution down while frames are slow and back up as soon as they recover — never locks low */}
@@ -107,6 +146,8 @@ export function Scene() {
       <Atmosphere />
       <CameraRig />
       <Stadium />
+      <Surroundings />
+      <Seats3D />
       <Stage />
       <Crowd />
       <Roof />

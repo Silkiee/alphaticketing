@@ -54,8 +54,9 @@ export function Roof() {
   const line = useRef<THREE.LineSegments>(null)
   useFrame(() => {
     if (!mat.current || !line.current) return
-    line.current.visible = anim.night > 0.05
-    mat.current.opacity = anim.night * 0.16
+    // dome lattice only from inside the bowl; from above it would hide the map
+    line.current.visible = anim.night > 0.05 && anim.map < 0.95
+    mat.current.opacity = anim.night * 0.16 * (1 - anim.map)
     // the roof picks up a hint of the show colour, like in real concert photos
     mat.current.color.setRGB(0.45, 0.42, 0.52).lerp(anim.color, 0.35)
   })

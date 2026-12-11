@@ -95,7 +95,8 @@ export function Crowd() {
   useFrame((state) => {
     const cam = state.camera as THREE.PerspectiveCamera
     uniforms.uTime.value = anim.time
-    uniforms.uNight.value = anim.night
+    // fewer visible lightsticks from the bird's-eye view so ticket colours stay readable
+    uniforms.uNight.value = anim.night * (1 - 0.7 * anim.map)
     uniforms.uPixelRatio.value = gl.getPixelRatio()
     uniforms.uScale.value = (state.size.height * gl.getPixelRatio()) / (2 * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2))
     // crowd lightsticks sync to the show colour, like real fan lights

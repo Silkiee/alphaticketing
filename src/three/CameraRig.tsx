@@ -18,7 +18,8 @@ function layout(w: number, h: number, sheet: number) {
 }
 
 const MAP_FOV = 32
-const MAP_TILT = THREE.MathUtils.degToRad(30)
+// tilted enough to see the building's outer wall and roof, like an aerial photo
+const MAP_TILT = THREE.MathUtils.degToRad(38)
 const HALF_X = A + 80
 const HALF_Z = B + 80
 
@@ -179,9 +180,10 @@ export function CameraRig() {
     cam.far = 2000
     cam.setViewOffset(w, h, L.ox, L.oy, w, h)
 
-    // day → concert night transition
-    const nightTarget = mode === 'map' ? 0 : 1
-    anim.night += (nightTarget - anim.night) * (1 - Math.exp(-dt * 1.6))
+    // always concert night; the map view only eases how brightly the bowl is lit
+    anim.night += (1 - anim.night) * (1 - Math.exp(-dt * 1.6))
+    const mapTarget = mode === 'map' ? 1 : 0
+    anim.map += (mapTarget - anim.map) * (1 - Math.exp(-dt * 1.6))
   })
 
   return null
@@ -191,7 +193,8 @@ function mapDistance(ew: number, eh: number, h: number, portrait: boolean) {
   const t = Math.tan(THREE.MathUtils.degToRad(MAP_FOV) / 2)
   const halfH = portrait ? HALF_Z : HALF_X
   const halfV = (portrait ? HALF_X : HALF_Z) * Math.cos(MAP_TILT) + 20
-  return Math.max(halfV / ((t * eh) / h), halfH / ((t * ew) / h)) * 1.02
+  // a little extra room so the city around the stadium shows too
+  return Math.max(halfV / ((t * eh) / h), halfH / ((t * ew) / h)) * 1.32
 }
 
 function zoomBy(mode: string, factor: number) {
